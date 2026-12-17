@@ -35,4 +35,21 @@ public class DistanceCondition : AICondition
         Debug.Log("거리 조건 오류");
         return false;
     }
+
+    public override string GetDescription(AIConditionConfig conditionConfig)
+    {
+        string compareText = conditionConfig.compareType switch
+        {
+            CompareType.Less => "미만",
+            CompareType.LessOrEqual => "이하",
+            CompareType.Greater=> "초과",
+            CompareType.GreaterOrEqual => "이상",
+            _ => "미설정"
+        };
+
+        string distanceText = conditionConfig.valueParam.GetDescription();
+
+        return $"대상과의 거리가 {distanceText} {compareText}";
+    }
+
 }

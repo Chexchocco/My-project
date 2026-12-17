@@ -7,4 +7,8 @@ public abstract class AITargetSelector : ScriptableObject
     public virtual AIConfigType ConfigType => AIConfigType.None;
     
     public abstract CharacterMain GetTarget(CharacterMain owner, AITargetConfig config);
+    public virtual string GetDescription(AITargetConfig targetConfig)
+    {
+        return GetType().Name;
+    }
 }

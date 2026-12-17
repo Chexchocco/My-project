@@ -35,4 +35,14 @@ public abstract class AICondition : ScriptableObject
 
         return CheckCondition(owner, target, config);
     }
+
+
+
+
+    public virtual string GetDescription(AIConditionConfig conditionConfig)
+    {
+        return GetType().Name;
+    }
+
+
 }

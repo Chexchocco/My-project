@@ -1,5 +1,7 @@
+using Mono.Cecil;
 using UnityEngine;
-
+using System;                     
+using System.Collections.Generic; 
 [CreateAssetMenu(fileName = "ClosestTarget", menuName = "AI/Selectors/Closest Target")]
 public class ClosestTargetSelector : AITargetSelector
 {
@@ -60,4 +62,25 @@ public class ClosestTargetSelector : AITargetSelector
         // 가장 가까운 타겟을 반환 (없으면 null 반환)
         return closestTarget;
     }
+
+    public override string GetDescription(AITargetConfig targetConfig)
+    {
+        Debug.Log($"Mask 값: {targetConfig.targetLayer.value}");
+        Debug.Log($"이진수: {Convert.ToString(targetConfig.targetLayer.value, 2)}");    
+        LayerMask mask = targetConfig.targetLayer;
+
+        List<string> layerNames = new List<string>();
+
+        for (int i = 0; i < 32; i++)
+        {
+            if ((mask.value & (1 << i)) != 0)
+            {
+                layerNames.Add(LayerMask.LayerToName(i));
+            }
+        }
+
+        return $"대상: {string.Join(", ", layerNames)}";
+    }
+
+
 }

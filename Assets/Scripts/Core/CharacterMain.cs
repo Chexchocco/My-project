@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 public class CharacterMain : MonoBehaviour
 {
@@ -15,13 +16,21 @@ public class CharacterMain : MonoBehaviour
     public float attackSpeed = 1.0f; // 초당공격회수로 가자 , 쿨다운은 그러면 역수로
     public float attackRange = 5.0f; // 공격 사정거리
 
+
+    [Header("Settings")]
+    [SerializeField]
+    private Team team = Team.Neutral;
+    public Team GetTeam() => team;
+
+
     [Header("Cached Components")]
     public Rigidbody rb;
     public Animator anim;
 
 
     public event Action<float, float> OnHealthChanged;
-
+    
+    public event Action<CharacterMain> OnDied;
 
     private void Awake()
     {
@@ -82,6 +91,7 @@ public class CharacterMain : MonoBehaviour
     {
         // 임시 사망 처리
         Debug.Log($"{gameObject.name}가(이) 사망했습니다.");
+        OnDied?.Invoke(this);
         gameObject.SetActive(false); 
     }
 

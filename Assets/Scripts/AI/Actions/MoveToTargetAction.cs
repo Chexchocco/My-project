@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "MoveToTarget", menuName = "AI/Actions/Move To Target")]
@@ -28,5 +29,11 @@ public class MoveToTargetAction : AIAction
         
         return AIActionResult.Running;
     
+    }
+
+    public override string GetDescription(AIActionConfig actionConfig)
+    {
+        
+        return $"위치로 이동";
     }
 }

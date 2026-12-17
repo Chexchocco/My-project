@@ -42,4 +42,10 @@ public abstract class AIAction : ScriptableObject
 
         return PerformAction(owner, target, actionConfig);
     }
+
+
+    public virtual string GetDescription(AIActionConfig actionConfig)
+    {
+        return GetType().Name;
+    }
 }

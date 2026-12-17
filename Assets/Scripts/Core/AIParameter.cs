@@ -23,21 +23,46 @@ public class AIParameter
     public float GetFloatValue(CharacterMain owner, CharacterMain target)
     {
         // 체크박스 상태에 따라 참조할 주체(Subject)를 결정
+        if (paramType == AIParamType.FixedFloat)
+        return floatValue;
+
         CharacterMain subject = useTargetStat ? target : owner;
-        
-        // 타겟의 스탯을 원했는데 타겟이 없는 경우 예외 처리
-        if (subject == null) return 0f;
+
+        if (subject == null)
+            return 0f;
 
         switch (paramType)
         {
-            case AIParamType.FixedFloat:
-                return floatValue;
             case AIParamType.Stat_AttackRange:
-                return subject.attackRange; // subject가 누구냐에 따라 내 사거리 or 적 사거리가 됨
+                return subject.attackRange;
+
             case AIParamType.Stat_MaxHp:
                 return subject.maxHp;
+
             default:
                 return 0f;
+        }
+    }
+
+    public string GetDescription()
+    {
+        switch (paramType)
+        {
+            case AIParamType.FixedFloat:
+                return floatValue.ToString("0.##");
+
+            case AIParamType.Stat_AttackRange:
+                return useTargetStat
+                    ? "대상의 공격 사거리"
+                    : "자신의 공격 사거리";
+
+            case AIParamType.Stat_MaxHp:
+                return useTargetStat
+                    ? "대상의 최대 체력"
+                    : "자신의 최대 체력";
+
+            default:
+                return "알 수 없는 값";
         }
     }
 }

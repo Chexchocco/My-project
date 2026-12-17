@@ -43,4 +43,10 @@ public class BasicAttackAction : AIAction
             return AIActionResult.Running;
         }
     }
+
+    public override string GetDescription(AIActionConfig actionConfig)
+    {
+        
+        return $"기본 공격";
+    }
 }

@@ -39,4 +39,6 @@ public class BattleUIManager : MonoBehaviour
         if (bar != null)
             Destroy(bar.gameObject);
     }
+
+    
 }
